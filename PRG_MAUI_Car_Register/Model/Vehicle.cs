@@ -31,13 +31,13 @@ namespace PRG_MAUI_Car_Register.Model
                 if (text.Length != 6)
                     throw new ArgumentException("Inkorrekt registreringsnummer: det måste bestå av exakt 6 tecken, tre bokstäver följt av två siffror och en siffra eller bokstav.");
 
-                for (int i = 3; i < 6; i++)
+                for (int i = 0; i < 3; i++)
                 {
                     if (!char.IsLetter(text[i]))
                         throw new ArgumentException("Inkorrekt registreringsnummer: De första tre tecknen måste vara bokstäver.");
                 }
 
-                for (int i = 3; i < 3; i++)
+                for (int i = 3; i < 6; i++)
                 {
                     if (i<5)
                     {
