@@ -6,14 +6,16 @@ namespace PRG_MAUI_Car_Register.View
 {
     public partial class MainPage : ContentPage
     {
-        ObservableCollection<Vehicle> vehicleList = new ObservableCollection<Vehicle>();
+        private readonly MainPageViewModel viewModel;
+        private readonly ObservableCollection<Vehicle> vehicleList;
 
         public MainPage()
         {
             InitializeComponent();
-            BindingContext = new MainPageViewModel();
+            viewModel = new MainPageViewModel();
+            BindingContext = viewModel;
+            vehicleList = viewModel.Vehicles;
             pickerType.SelectedIndex = 0;
-            listViewVehicles.ItemsSource = vehicleList;
         }
 
         private void OnRegisterClicked(object sender, EventArgs e)
