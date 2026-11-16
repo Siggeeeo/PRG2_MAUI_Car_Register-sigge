@@ -1,6 +1,6 @@
 ﻿using System.Collections.ObjectModel;
 using PRG_MAUI_Car_Register.Model;
-
+using PRG_MAUI_Car_Register.ViewModel;
 
 namespace PRG_MAUI_Car_Register.View
 {
@@ -11,6 +11,7 @@ namespace PRG_MAUI_Car_Register.View
         public MainPage()
         {
             InitializeComponent();
+            BindingContext = new MainPageViewModel();
             pickerType.SelectedIndex = 0;
             listViewVehicles.ItemsSource = vehicleList;
         }
