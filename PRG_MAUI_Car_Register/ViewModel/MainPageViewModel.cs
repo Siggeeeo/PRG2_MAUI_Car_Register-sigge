@@ -11,6 +11,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
         public ObservableCollection<Vehicle> Vehicles { get; } = new ObservableCollection<Vehicle>();
 
+
         private string registrationNumber = string.Empty;
         public string RegistrationNumber
         {

@@ -15,7 +15,7 @@ namespace PRG_MAUI_Car_Register.View
             viewModel = new MainPageViewModel();
             BindingContext = viewModel;
             vehicleList = viewModel.Vehicles;
-            pickerType.SelectedIndex = 0;
+            
         }
 
         private void OnRegisterClicked(object sender, EventArgs e)
