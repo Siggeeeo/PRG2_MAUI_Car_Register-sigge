@@ -8,7 +8,7 @@ namespace PRG_MAUI_Car_Register.View
         public MainPage()
         {
             InitializeComponent();
-            viewModel = new MainPageViewModel();
+            BindingContext = new MainPageViewModel();
 
         }
 

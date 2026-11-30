@@ -8,9 +8,9 @@
             <Image Source="car.jpg" Aspect="AspectFit" HeightRequest="150" Margin="0,0,0,20"/>
             
             <HorizontalStackLayout Spacing="20" HorizontalOptions="StartAndExpand">
-                <Entry x:Name="entryRegistrationNumber" Text="{Binding RegistrationNumber}" Placeholder="Registreringsnummer" />
+                <Entry Text="{Binding RegistrationNumber}" Placeholder="Registreringsnummer" />
                 <Label Text="Välj typ:" VerticalOptions="Center"/>
-                <Picker x:Name="pickerType" SelectedIndex="{Binding SelectedTypeIndex}" TextColor="DarkRed">
+                <Picker  SelectedIndex="{Binding SelectedTypeIndex}" TextColor="DarkRed">
                 <Picker.ItemsSource>
                     <x:Array Type="{x:Type x:String}">
                         <x:String>Bil</x:String>
@@ -20,11 +20,11 @@
                 </Picker.ItemsSource>
             </Picker>
             </HorizontalStackLayout>
-            <Entry x:Name="entryManufacturer" Text="{Binding Manufacturer}" Placeholder="Tillverkare" />
-            <Entry x:Name="entryModel" Text="{Binding VehicleModel}" Placeholder="Modell" />
-            <Entry x:Name="entryYear" Text="{Binding YearText}" Placeholder="Årsmodell (t.ex. 2024)" Keyboard="Numeric" MaxLength="4" />
+            <Entry Text="{Binding Manufacturer}" Placeholder="Tillverkare" />
+            <Entry  Text="{Binding VehicleModel}" Placeholder="Modell" />
+            <Entry  Text="{Binding YearText}" Placeholder="Årsmodell (t.ex. 2024)" Keyboard="Numeric" MaxLength="4" />
             <Label Text="{Binding ErrorMessage}" TextColor="Red" />
-            <Button x:Name="buttonRegister" Text="Registrera" Command="{Binding RegisterCommand}"  Margin="0,0,0,20" BackgroundColor="DarkRed"/>
+            <Button Text="Registrera" Command="{Binding RegisterCommand}"  Margin="0,0,0,20" BackgroundColor="DarkRed"/>
 
             <HorizontalStackLayout HorizontalOptions="Center" Margin="0,0,0,20" Spacing="10"
                        RadioButtonGroup.GroupName="category"
