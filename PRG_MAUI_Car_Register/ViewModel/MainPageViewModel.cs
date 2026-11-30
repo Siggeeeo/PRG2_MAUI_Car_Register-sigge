@@ -15,7 +15,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public ObservableCollection<Vehicle> FilteredVehicles { get; } = new ObservableCollection<Vehicle>();
 
         private string selectedCategory = "Alla";
-        public string selectedCategory
+        public string SelectedCategory
         {
             get { return selectedCategory; }
             set
