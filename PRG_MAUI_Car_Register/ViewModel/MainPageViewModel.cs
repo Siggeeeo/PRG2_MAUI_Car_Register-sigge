@@ -12,6 +12,20 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
         public ObservableCollection<Vehicle> Vehicles { get; } = new ObservableCollection<Vehicle>();
 
+        public ObservableCollection<Vehicle> FilteredVehicles { get; } = new ObservableCollection<Vehicle>();
+
+        private string selectedCategory = "Alla";
+        public string selectedCategory
+        {
+            get { return selectedCategory; }
+            set
+            {
+                selectedCategory = value;
+                OnPropertyChanged();
+                UpdateFilter();
+            }
+        }
+
 
         private string registrationNumber = string.Empty;
         public string RegistrationNumber
@@ -107,6 +121,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 vehicle.Year = Vehicle.ParseYear(YearText);
 
                 Vehicles.Add(vehicle);
+                UpdateFilter();
                 ErrorMessage = string.Empty;
                 ClearFields();
 
@@ -149,6 +164,21 @@ namespace PRG_MAUI_Car_Register.ViewModel
                    $"Modell: {found.Model}\n" +
                    $"Typ: {type}\n" +
                    $"{found.GetExtraInfo()}"; 
+        }
+
+        private void UpdateFilter()
+        {
+            IEnumerable<Vehicle> result = SelectedCategory switch
+            {
+                "Bilar" => Vehicles.OfType<Car>(),
+                "MC" => Vehicles.OfType<Mc>(),
+                "Lastbil" => Vehicles.OfType<Truck>(),
+                _ => Vehicles
+            };
+            FilteredVehicles.Clear();
+            foreach(Vehicle vehicle in result)
+            { FilteredVehicles.Add(vehicle); 
+            }
         }
 
 

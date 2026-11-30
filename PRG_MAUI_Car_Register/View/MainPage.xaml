@@ -26,15 +26,16 @@
             <Label Text="{Binding ErrorMessage}" TextColor="Red" />
             <Button x:Name="buttonRegister" Text="Registrera" Command="{Binding RegisterCommand}"  Margin="0,0,0,20" BackgroundColor="DarkRed"/>
 
-            <Label Text="Kategori:" FontAttributes="Bold" />
-            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,0,0,20" Spacing="10" >
-                <RadioButton x:Name="radioAll" Content="Alla" IsChecked="True" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioCar" Content="Bilar" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioMC" Content="MC" CheckedChanged="OnRadioCheckedChanged" />
-                <RadioButton x:Name="radioTruck" Content="Lastbil" CheckedChanged="OnRadioCheckedChanged" />
+            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,0,0,20" Spacing="10"
+                       RadioButtonGroup.GroupName="category"
+                       RadioButtonGroup.SelectedValue="{Binding SelectedCategory, Mode=TwoWay}">
+                <RadioButton Content="Alla" Value="Alla" IsChecked="True" />
+                <RadioButton Content="Bilar" Value="Bilar" />
+                <RadioButton Content="MC" Value="MC" />
+                <RadioButton Content="Lastbil" Value="Lastbil" />
             </HorizontalStackLayout>
 
-            <ListView x:Name="listViewVehicles" ItemsSource="{Binding Vehicles}" Margin="0,0,0,20"/>
+            <ListView  ItemsSource="{Binding FilteredVehicles}" Margin="0,0,0,20"/>
 
             <HorizontalStackLayout HorizontalOptions="FillAndExpand" Spacing="20">
                 <Entry Text="{Binding SearchText}" HorizontalOptions="FillAndExpand" Placeholder="Sök på registreringsnummer"/>
