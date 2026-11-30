@@ -10,7 +10,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public ObservableCollection<Vehicle> Vehicles { get; } = new ObservableCollection<Vehicle>();
+        public ObservableCollection<Vehicle> Vehicles => VehicleRegister.Instance.Vehicles;
 
         public ObservableCollection<Vehicle> FilteredVehicles { get; } = new ObservableCollection<Vehicle>();
 
