@@ -18,29 +18,7 @@ namespace PRG_MAUI_Car_Register.View
             
         }
 
-        private void OnRegisterClicked(object sender, EventArgs e)
-        {
-            try
-            {
-                
-                Vehicle vehicle = CreateVehicle(pickerType.SelectedIndex, entryManufacturer.Text);
 
-                vehicle.RegistrationNumber = entryRegistrationNumber.Text;
-                vehicle.Model = entryModel.Text;
-                vehicle.Year = Vehicle.ParseYear(entryYear.Text);
-
-                vehicleList.Add(vehicle);
-                radioAll.IsChecked = true;
-
-                ClearTextFields();
-            }
-
-          
-            catch (ArgumentException ex)
-            {
-                DisplayAlert("Fel", ex.Message, "OK");
-            }
-        }
 
         private void OnRadioCheckedChanged(object sender, CheckedChangedEventArgs e)
         {
@@ -102,31 +80,4 @@ namespace PRG_MAUI_Car_Register.View
             }
 
         }
-        private Vehicle CreateVehicle(int typeIndex, string manufacturer)
-        {
-            if (String.IsNullOrWhiteSpace(manufacturer))
-                throw new ArgumentException("Tillverkare måste anges.");
-
-            string brand = manufacturer.Trim().ToLower();
-
-            return (typeIndex, brand) switch
-            {
-                (0, "volvo") => new Volvo(),
-                (0, "fiat") => new Fiat(),
-                (1, "yamaha") => new Yamaha(),
-                (1, "honda") => new Honda(),
-                (2, "scania") => new Scania(),
-                (2, "iveco") => new Iveco(),
-                _ => throw new ArgumentException(
-                    "Okänd tillverkare för vald typ. Bil: Volvo, Fiat. MC: Yamaha, Honda. Lastbil: Scania, Iveco.")
-            };
-        }
-        private void ClearTextFields()
-        {
-            entryRegistrationNumber.Text = string.Empty;
-            entryManufacturer.Text = string.Empty;
-            entryModel.Text = string.Empty;
-            entryYear.Text = string.Empty;
-        }
-    }
-}
+       

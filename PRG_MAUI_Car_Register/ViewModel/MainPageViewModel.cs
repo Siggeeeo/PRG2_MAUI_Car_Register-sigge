@@ -2,6 +2,7 @@
 using System.Runtime.CompilerServices;
 using System.Collections.ObjectModel;
 using PRG_MAUI_Car_Register.Model;
+using System.Windows.Input;
 
 namespace PRG_MAUI_Car_Register.ViewModel
 {
@@ -16,9 +17,9 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public string RegistrationNumber
         {
             get { return registrationNumber; }
-            set 
-            { 
-            registrationNumber = value;
+            set
+            {
+                registrationNumber = value;
                 OnPropertyChanged();
             }
         }
@@ -26,7 +27,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
         private int selectedtypeIndex = 0;
         public int SelectedTypeIndex
         {
-            get { return  selectedtypeIndex; }
+            get { return selectedtypeIndex; }
             set { selectedtypeIndex = value; OnPropertyChanged(); }
         }
 
@@ -51,6 +52,15 @@ namespace PRG_MAUI_Car_Register.ViewModel
             set { yearText = value; OnPropertyChanged(); }
         }
 
+        private string errorMessage = string.Empty;
+        public string ErrorMessage
+        {
+
+            get { return errorMessage; }
+            set { errorMessage = value; OnPropertyChanged(); }
+        }
+        public ICommand RegisterCommand { get; }
+
 
         protected void OnPropertyChanged([CallerMemberName] string? PropertyName = null)
         {
@@ -58,6 +68,61 @@ namespace PRG_MAUI_Car_Register.ViewModel
         }
 
         public MainPageViewModel()
-        { }
+        {
+            RegisterCommand = new Command(RegisterVehicle);
+
+
+        }
+
+        private void RegisterVehicle()
+        {
+            try
+            {
+                Vehicle vehicle = CreateVehicle(SelectedTypeIndex, Manufacturer);
+
+                vehicle.RegistrationNumber = RegistrationNumber;
+                vehicle.Model = VehicleModel;
+                vehicle.Year = Vehicle.ParseYear(YearText);
+
+                Vehicles.Add(vehicle);
+                ErrorMessage = string.Empty;
+                ClearFields();
+
+            }
+            catch (ArgumentException ex)
+            {
+                ErrorMessage = ex.Message;
+            }
+        }
+
+        private Vehicle CreateVehicle(int typeIndex, string manufacturer)
+        {
+            if (string.IsNullOrWhiteSpace(manufacturer))
+                throw new ArgumentException("Tillverkare Måste Anges");
+
+            string brand = manufacturer.Trim().ToLower();
+
+            return (typeIndex, brand) switch
+            {
+                (0, "volvo") => new Volvo(),
+                (0, "fiat") => new Fiat(),
+                (1, "yamaha") => new Yamaha(),
+                (1, "honda") => new Honda(),
+                (2, "scania") => new Scania(),
+                (2, "iveco") => new Iveco(),
+                _ => throw new ArgumentException(
+                      "Okänd tillverkare för vald typ. Bil: Volvo, Fiat. MC: Yamaha, Honda. Lastbil: Scania, Iveco.")
+            };
+
+        }
+
+        private void ClearFields()
+        {
+            RegistrationNumber = string.Empty;
+            Manufacturer = string.Empty;
+            VehicleModel = string.Empty;
+            YearText = string.Empty;
+        }
+
     }
 }
