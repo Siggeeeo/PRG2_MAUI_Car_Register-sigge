@@ -15,7 +15,7 @@ namespace PRG_MAUI_Car_Register.View
             viewModel = new MainPageViewModel();
             BindingContext = viewModel;
             vehicleList = viewModel.Vehicles;
-            
+
         }
 
 
@@ -38,46 +38,11 @@ namespace PRG_MAUI_Car_Register.View
             }
             else
             {
-                filteredList= vehicleList;
+                filteredList = vehicleList;
             }
-            listViewVehicles.ItemsSource= filteredList;
+            listViewVehicles.ItemsSource = filteredList;
 
         }
 
-        private void OnSearchClicked(object sender, EventArgs e)
-        {
-            string searchTerm = entrySearchRegistrationNumber.Text?.ToLower();
-
-            if (string.IsNullOrEmpty(searchTerm))
-            {
-                entrySearchRegistrationNumber.Text = "Ange ett registreringsnummer för att söka.";
-                return;
-            }
-
-            var foundVehicle = vehicleList.FirstOrDefault(v => v.RegistrationNumber?.ToLower() == searchTerm);
-
-            if (foundVehicle != null)
-            {
-                string type = foundVehicle switch
-                {
-                Car => "Bil",
-                Mc => "MC",
-                Truck => "Lastbil",
-                _ => "Okänt"
-                };
-
-               labelSearchResult.Text = $"Fordon hittat:\n" +
-                         $"Registreringsnummer: {foundVehicle.RegistrationNumber}\n" +
-                         $"Tillverkare: {foundVehicle.Manufacturer}\n" +
-                         $"Modell: {foundVehicle.Model}\n" +
-                         $"Typ: {type}\n" +
-                         $"{foundVehicle.GetExtraInfo()}";
-
-            }
-            else
-            {
-                labelSearchResult.Text = "Inget fordon hittades med det registreringsnumret.";
-            }
-
-        }
-       
+    }
+}

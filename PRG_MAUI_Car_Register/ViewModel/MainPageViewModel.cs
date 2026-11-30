@@ -59,7 +59,28 @@ namespace PRG_MAUI_Car_Register.ViewModel
             get { return errorMessage; }
             set { errorMessage = value; OnPropertyChanged(); }
         }
+
+        private string searchText = string.Empty;
+        public string SearchText
+        {
+            get { return searchText; }
+            set {searchText = value; OnPropertyChanged(); }
+
+        }
+
+        private string searchResult = "Sökresultat visas här . . . ";
+        public string SearchResult
+        {
+            get { return searchResult; }
+            set {  searchResult = value; OnPropertyChanged(); }
+        }
+
+        public ICommand SearchCommand { get; }
         public ICommand RegisterCommand { get; }
+
+        
+
+       
 
 
         protected void OnPropertyChanged([CallerMemberName] string? PropertyName = null)
@@ -70,6 +91,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
         public MainPageViewModel()
         {
             RegisterCommand = new Command(RegisterVehicle);
+            SearchCommand = new Command(SearchVehicle);
 
 
         }
@@ -94,6 +116,41 @@ namespace PRG_MAUI_Car_Register.ViewModel
                 ErrorMessage = ex.Message;
             }
         }
+
+        private void SearchVehicle()
+        {
+            if (string.IsNullOrWhiteSpace(searchText))
+            {
+                SearchResult = "Ange ett registreringsnummer för att söka.";
+                return;
+
+            }
+
+            string term = searchText.Trim().ToLower();
+            Vehicle? found = Vehicles.FirstOrDefault(v => v.RegistrationNumber.ToLower() == term);
+
+            if (found == null)
+            {
+                SearchResult = "Inget fordon hittades med det registreringsnummret.";
+                return;
+            }
+
+            string type = found switch
+            {
+                Car => "Bil",
+                Mc => "MC",
+                Truck => "Lastbil",
+                _ => "Okänt"
+
+            };
+
+            SearchResult = $"Fordon hittat:\n" + $"Registreringsnummer: {found.RegistrationNumber}\n" +
+                   $"Tillverkare: {found.Manufacturer}\n" +
+                   $"Modell: {found.Model}\n" +
+                   $"Typ: {type}\n" +
+                   $"{found.GetExtraInfo()}"; 
+        }
+
 
         private Vehicle CreateVehicle(int typeIndex, string manufacturer)
         {
